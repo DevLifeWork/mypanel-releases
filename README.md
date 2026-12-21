@@ -24,12 +24,12 @@ rồi chạy `panel-agent` (root) và `panel-web` (www-data). Chọn một phiê
 
 ## Sau khi cài
 
-```bash
-sudo -u www-data PANEL_CONFIG=/etc/panel/config.toml /opt/panel/bin/panel-web admin create admin
-ssh -L 8443:127.0.0.1:8443 root@<server>   # rồi mở http://localhost:8443
-```
+Không cần chạy thêm lệnh nào: cuối quá trình cài, script in địa chỉ panel, tài khoản `admin` và mật khẩu
+ngẫu nhiên. Script hỏi domain cho panel: Let's Encrypt cấp được chứng chỉ (DNS đã trỏ về server, cổng 80/443
+thông) thì dùng `https://domain/<đường-dẫn-bảo-mật>`, không thì `http://IP:8443/<đường-dẫn-bảo-mật>`.
+Thiếu đường dẫn bảo mật mọi URL đều trả 404. Sau khi đăng nhập nên đổi mật khẩu và bật 2FA.
 
-Panel chỉ lắng nghe trên `127.0.0.1:8443`. Muốn vào bằng domain: trang **Cài đặt** → Domain & SSL.
+Cài không hỏi gì: `... | MYPANEL_DOMAIN=panel.example.com MYPANEL_AI=none bash` (`MYPANEL_DOMAIN=none`: dùng IP).
 
 ## Nâng cấp
 
