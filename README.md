@@ -156,6 +156,7 @@ App được cài ngay trong panel. App nào chưa cài thì không chạy gì c
 | Fail2ban | Chặn địa chỉ đăng nhập sai nhiều lần qua SSH, FTP hoặc vào panel |
 | Cảnh báo | Gửi email khi website sập, ổ sắp đầy, chứng chỉ sắp hết hạn hoặc sao lưu lỗi |
 | NAS | Chia sẻ thư mục qua SMB với tài khoản riêng, xem sức khoẻ ổ đĩa, gắn và định dạng ổ |
+| Media server | Phim, nhạc, ảnh của server trên TV, điện thoại trong cùng mạng (DLNA/UPnP), có phụ đề, ảnh bìa, tua; chặn được từng thiết bị. File gửi nguyên bản, không chuyển mã |
 | FTP | FTP qua TLS cho tài khoản của website, không cài thêm gói nào; xem ai đang kết nối, giới hạn tốc độ, nhật ký theo website |
 | Cloudflare Tunnel | Đưa website ra Internet mà không cần IP tĩnh hay mở cổng |
 | Cloudflare DNS | Tự cập nhật bản ghi DNS theo IP công khai hiện tại của server |

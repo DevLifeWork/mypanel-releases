@@ -156,6 +156,7 @@ Apps are installed from the panel. Nothing runs for an app you have not installe
 | Fail2ban | Bans addresses that repeatedly fail to sign in over SSH, FTP or to the panel |
 | Alerts | Email when a site goes down, a disk fills up, a certificate is about to expire or a backup fails |
 | NAS | SMB shares with their own accounts, disk health, mounting and formatting |
+| Media server | The server's movies, music and photos on TVs and phones in the same network (DLNA/UPnP), with subtitles, covers and seeking; single devices can be blocked. Files are sent as they are, without conversion |
 | FTP | FTP over TLS for website accounts, with no extra package; shows who is connected, speed limits, a log per website |
 | Cloudflare Tunnel | Publishes websites without a static IP address or open ports |
 | Cloudflare DNS | Keeps DNS records on the server's current public address |
