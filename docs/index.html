@@ -1,33 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MyPanel: a control panel for your own Linux server</title>
-<meta name="description" content="MyPanel manages websites, databases, containers, firewall and backups on a Debian or Ubuntu server, and opens a Linux desktop in the browser. Written in Rust, installed with one command.">
+<title>MyPanel: panel quản trị cho server Linux của bạn</title>
+<meta name="description" content="MyPanel quản lý website, database, container, tường lửa và sao lưu trên server Linux, và mở màn hình làm việc Linux ngay trên trình duyệt. Viết bằng Rust, cài bằng một lệnh.">
 <link rel="canonical" href="https://devlifework.github.io/mypanel-releases/">
+<link rel="alternate" hreflang="vi" href="https://devlifework.github.io/mypanel-releases/">
+<link rel="alternate" hreflang="en" href="https://devlifework.github.io/mypanel-releases/en/">
+<link rel="alternate" hreflang="x-default" href="https://devlifework.github.io/mypanel-releases/en/">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <meta name="theme-color" content="#1f55e0">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MyPanel: a control panel for your own Linux server">
-<meta property="og:description" content="Websites, databases, containers, firewall, backups and a Linux desktop, managed from the browser.">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="MyPanel: panel quản trị cho server Linux của bạn">
+<meta property="og:description" content="Website, database, container, tường lửa, sao lưu và màn hình làm việc Linux, quản lý ngay trên trình duyệt.">
 <meta property="og:url" content="https://devlifework.github.io/mypanel-releases/">
-<meta property="og:image" content="https://devlifework.github.io/mypanel-releases/img/social.png">
+<meta property="og:image" content="https://devlifework.github.io/mypanel-releases/img/social-vi.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-vi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
 	<div class="wrap">
-		<a class="mark" href="#top" aria-label="MyPanel, top of the page"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="3" y="5" width="26" height="9.5" rx="3"/><rect x="3" y="18.5" width="26" height="9.5" rx="3"/><path d="M8.6 9.75h.01M8.6 23.25h.01"/></g></svg>MyPanel</a>
-		<nav aria-label="Main">
-			<a href="#websites">Websites</a>
+		<a class="mark" href="#top" aria-label="MyPanel, về đầu trang"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="3" y="5" width="26" height="9.5" rx="3"/><rect x="3" y="18.5" width="26" height="9.5" rx="3"/><path d="M8.6 9.75h.01M8.6 23.25h.01"/></g></svg>MyPanel</a>
+		<nav aria-label="Menu chính">
+			<a href="#websites">Website</a>
 			<a href="#desktop">Desktop</a>
-			<a href="#apps">Apps</a>
-			<a href="#security">Security</a>
-			<a class="keep" href="#install">Install</a>
+			<a href="#apps">Ứng dụng</a>
+			<a href="#security">Bảo mật</a>
+			<a class="keep" href="#install">Cài đặt</a>
 			<a class="keep" href="https://github.com/DevLifeWork/mypanel-releases">GitHub</a>
+			<a class="keep lang" href="en/" lang="en" hreflang="en">English</a>
 		</nav>
 	</div>
 </header>
@@ -36,158 +42,158 @@
 <section class="hero">
 	<div class="wrap">
 		<div class="top">
-			<h1>A control panel for your own Linux server</h1>
+			<h1>Panel quản&nbsp;trị cho server Linux của&nbsp;bạn</h1>
 			<div>
-				<p class="lead">MyPanel manages websites, databases, containers, firewall and backups on a Debian or Ubuntu server, and opens a Linux desktop in your browser.</p>
+				<p class="lead">MyPanel quản lý website, database, container, tường lửa và sao lưu trên server Linux, và mở màn hình làm việc Linux ngay trong trình duyệt của bạn.</p>
 			</div>
 		</div>
-		<div class="cmd"><code id="c1"><span>curl -fsSL</span> <span>https://github.com/DevLifeWork/</span><wbr><span>mypanel-releases/releases/</span><wbr><span>latest/download/install.sh</span> <span>| bash</span></code><button type="button" data-copy="c1">Copy</button></div>
-		<p class="hint">Run it as root on Debian 12 or 13, or Ubuntu 22.04, 24.04 or 26.04.</p>
+		<div class="cmd"><code id="c1"><span>curl -fsSL</span> <span>https://github.com/DevLifeWork/</span><wbr><span>mypanel-releases/releases/</span><wbr><span>latest/download/install.sh</span> <span>| bash</span></code><button type="button" data-copy="c1" data-label="Sao chép" data-done="Đã chép" data-marked="Đã chọn">Sao chép</button></div>
+		<p class="hint">Chạy bằng root trên Debian, Ubuntu, RHEL và các bản cùng họ, Fedora, openSUSE, Amazon Linux hoặc Arch.</p>
 		<figure>
-			<div class="crop"><img class="shot" src="img/statistics-1x.webp" srcset="img/statistics-1x.webp 1360w, img/statistics.webp 2720w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1360" height="850" alt="Statistics of a website in MyPanel: requests, data sent, server errors and response time over seven days" fetchpriority="high"></div>
-			<figcaption>Traffic of one website over seven days. All pictures show a demo server with sample data.</figcaption>
+			<div class="crop"><img class="shot" src="img/statistics-vi-1x.webp" srcset="img/statistics-vi-1x.webp 1360w, img/statistics-vi.webp 2720w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1360" height="850" alt="Thống kê của một website trong MyPanel: lượt yêu cầu, dữ liệu gửi đi, lỗi máy chủ và thời gian phản hồi trong bảy ngày" fetchpriority="high"></div>
+			<figcaption>Lưu lượng của một website trong bảy ngày. Mọi hình trên trang đều chụp từ server demo với dữ liệu mẫu.</figcaption>
 		</figure>
 	</div>
 </section>
 
-<section class="measured" aria-label="Measurements">
+<section class="measured" aria-label="Số đo">
 	<div class="wrap">
 		<ul class="facts">
-			<li><b>12 MB</b><span>to download, for amd64 or arm64</span></li>
-			<li><b>35 seconds</b><span>to install, Docker included</span></li>
-			<li><b>24 MB</b><span>of memory for the panel after installation, 72 MB after setting up six websites</span></li>
-			<li><b>2 services</b><span>under systemd, only one of them with root rights</span></li>
+			<li><b>12 MB</b><span>phải tải về, cho amd64 hoặc arm64</span></li>
+			<li><b>35 giây</b><span>để cài xong, tính cả Docker</span></li>
+			<li><b>24 MB</b><span>RAM cho panel sau khi cài, 72 MB sau khi tạo sáu website</span></li>
+			<li><b>2 service</b><span>chạy dưới systemd, chỉ một service có quyền root</span></li>
 		</ul>
-		<p class="how">Measured with v0.1.32 on a new Debian 13 system with a fast connection. Docker and your websites use memory of their own.</p>
+		<p class="how">Đo với bản v0.1.32 trên Debian 13 mới cài, đường truyền nhanh. Docker và các website dùng RAM riêng của chúng.</p>
 	</div>
 </section>
 
 <section id="websites">
 	<div class="wrap">
-		<h2>Websites, from a static page to a Compose stack</h2>
-		<p class="lead">Create a site, point its domain at the server, and Caddy obtains the certificate. Each site keeps its files, logs, statistics and access in one place.</p>
+		<h2>Website, từ trang tĩnh đến cả một cụm Compose</h2>
+		<p class="lead">Tạo website, trỏ tên miền về server, Caddy sẽ tự xin chứng chỉ. File, log, thống kê và tài khoản truy cập của mỗi website nằm chung một chỗ.</p>
 		<figure class="after">
-			<div class="crop"><img class="shot" src="img/websites-1x.webp" srcset="img/websites-1x.webp 1360w, img/websites.webp 2720w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1360" height="540" loading="lazy" alt="The list of websites with domain, type, traffic of the last 24 hours and state"></div>
-			<figcaption>Every site with its domain, type, traffic of the last 24 hours and state.</figcaption>
+			<div class="crop"><img class="shot" src="img/websites-vi-1x.webp" srcset="img/websites-vi-1x.webp 1360w, img/websites-vi.webp 2720w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1360" height="540" loading="lazy" alt="Danh sách website với tên miền, loại, lưu lượng 24 giờ qua và trạng thái"></div>
+			<figcaption>Mỗi website với tên miền, loại, lưu lượng 24 giờ qua và trạng thái.</figcaption>
 		</figure>
 		<div class="rows">
-			<div><h3>PHP, Node.js, static or any image</h3><p>PHP 7.4 to 8.5 and Node.js 20 to 24, a Docker image of your choice, or your own Compose file.</p></div>
-			<div><h3>HTTPS without extra work</h3><p>Let’s Encrypt certificates are issued and renewed for you. An internal CA or your own certificate works too.</p></div>
-			<div><h3>Deployment from Git</h3><p>Push to deploy, with the build run in a container. A failed build leaves the running site as it was, and you can go back to an earlier version.</p></div>
-			<div><h3>Traffic figures without tracking</h3><p>Requests, errors, data and response times come from the web server’s counters. No visitor addresses are stored.</p></div>
-			<div><h3>Files and SFTP per site</h3><p>Edit files in the browser, or create SFTP accounts that see only the folder of their site.</p></div>
-			<div><h3>Access for your team</h3><p>Members see only the websites you assign to them, to look at or to manage.</p></div>
+			<div><h3>PHP, Node.js, web tĩnh hoặc image bất kỳ</h3><p>PHP 7.4 đến 8.5, Node.js 20 đến 24, image Docker bạn chọn, hoặc file Compose của bạn.</p></div>
+			<div><h3>HTTPS không phải lo</h3><p>Chứng chỉ Let’s Encrypt được tự xin và tự gia hạn. Dùng CA nội bộ hoặc chứng chỉ của bạn cũng được.</p></div>
+			<div><h3>Triển khai từ Git</h3><p>Push là triển khai, lệnh build chạy trong container. Build lỗi thì website đang chạy vẫn giữ nguyên, và bạn có thể quay lại bản trước.</p></div>
+			<div><h3>Có số liệu mà không theo dõi ai</h3><p>Lượt yêu cầu, lỗi, dữ liệu và thời gian phản hồi lấy từ bộ đếm của web server. Địa chỉ của khách không bị lưu lại.</p></div>
+			<div><h3>File và SFTP cho từng website</h3><p>Sửa file ngay trên trình duyệt, hoặc tạo tài khoản SFTP chỉ thấy thư mục của website đó.</p></div>
+			<div><h3>Phân quyền cho cả nhóm</h3><p>Thành viên chỉ thấy những website bạn giao, để xem hoặc để quản lý.</p></div>
 		</div>
 	</div>
 </section>
 
 <section class="tint">
 	<div class="wrap">
-		<h2>Fifteen services ready to install</h2>
-		<p class="names">WordPress, Ghost, Nextcloud, Immich, Paperless-ngx, Jellyfin, Vaultwarden, n8n, Uptime Kuma, Umami, Gitea, NocoDB, Open WebUI, Stirling PDF and Adminer.</p>
-		<p class="lead">Choose one and a domain. MyPanel sets up the database it needs, the certificate and the first account. Afterwards it is a normal website in the panel, with logs, statistics and backups like the others.</p>
+		<h2>Mười lăm dịch vụ cài là chạy</h2>
+		<p class="names">WordPress, Ghost, Nextcloud, Immich, Paperless-ngx, Jellyfin, Vaultwarden, n8n, Uptime Kuma, Umami, Gitea, NocoDB, Open WebUI, Stirling PDF và Adminer.</p>
+		<p class="lead">Chọn một dịch vụ và một tên miền. MyPanel lo database, chứng chỉ và tài khoản đầu tiên. Sau đó nó là một website bình thường trong panel, có log, thống kê và sao lưu như những website khác.</p>
 	</div>
 </section>
 
 <section id="server">
 	<div class="wrap">
-		<h2>Databases and containers in one view</h2>
-		<p class="lead">MyPanel shows every container on the server, including those it did not create.</p>
+		<h2>Database và container ở cùng một nơi</h2>
+		<p class="lead">MyPanel hiện mọi container trên server, kể cả những container không do nó tạo.</p>
 		<figure class="after">
-			<div class="crop"><img class="shot" src="img/containers-1x.webp" srcset="img/containers-1x.webp 1360w, img/containers.webp 2720w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1360" height="850" loading="lazy" alt="Containers grouped by website and database, with processor and memory use"></div>
-			<figcaption>Containers grouped by website and database, with processor and memory use.</figcaption>
+			<div class="crop"><img class="shot" src="img/containers-vi-1x.webp" srcset="img/containers-vi-1x.webp 1360w, img/containers-vi.webp 2720w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1360" height="850" loading="lazy" alt="Container gom theo website và database, kèm mức dùng CPU và RAM"></div>
+			<figcaption>Container gom theo website và database, kèm mức dùng CPU và RAM.</figcaption>
 		</figure>
 		<div class="rows">
-			<div><h3>Four database engines</h3><p>MySQL, MariaDB, PostgreSQL and MongoDB, several versions side by side. Moving a database to another version of its engine is one guided step.</p></div>
-			<div><h3>Live logs</h3><p>Follow, filter, pause and download the output of any container. Log size is limited, so it cannot fill the disk.</p></div>
-			<div><h3>Firewall changes that undo themselves</h3><p>New nftables rules revert after 60 seconds unless you confirm them, and SSH always stays open.</p></div>
+			<div><h3>Bốn loại database</h3><p>MySQL, MariaDB, PostgreSQL và MongoDB, chạy song song nhiều phiên bản. Chuyển database sang phiên bản khác cùng loại chỉ một bước, có hướng dẫn.</p></div>
+			<div><h3>Log trực tiếp</h3><p>Theo dõi, lọc, tạm dừng và tải log của bất kỳ container nào. Log có giới hạn dung lượng nên không làm đầy ổ đĩa.</p></div>
+			<div><h3>Tường lửa tự hoàn tác</h3><p>Luật nftables mới sẽ tự quay lại sau 60 giây nếu bạn không xác nhận, và cổng SSH luôn mở.</p></div>
 		</div>
 	</div>
 </section>
 
 <section class="night" id="desktop">
 	<div class="wrap">
-		<h2>A Linux desktop in a browser tab</h2>
-		<p class="lead">Open graphical programs on the server, such as VS Code, Firefox or LibreOffice, each in its own window. Close the tab and they keep running.</p>
+		<h2>Màn hình làm việc Linux trong một tab trình duyệt</h2>
+		<p class="lead">Mở ứng dụng đồ hoạ trên server như VS Code, Firefox hay LibreOffice, mỗi ứng dụng một cửa sổ. Đóng tab thì chúng vẫn chạy tiếp.</p>
 		<figure class="after">
-			<div class="crop"><img class="shot" src="img/desktop-1x.webp" srcset="img/desktop-1x.webp 1680w, img/desktop.webp 3360w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1680" height="1010" loading="lazy" alt="VS Code, a terminal and a file manager open on the server, shown in the browser"></div>
-			<figcaption>VS Code, a terminal and the file manager on the server, shown in the browser.</figcaption>
+			<div class="crop"><img class="shot" src="img/desktop-vi-1x.webp" srcset="img/desktop-vi-1x.webp 1680w, img/desktop-vi.webp 3360w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1680" height="1010" loading="lazy" alt="VS Code, terminal và trình quản lý file đang mở trên server, hiện trong trình duyệt"></div>
+			<figcaption>VS Code, terminal và trình quản lý file trên server, hiện trong trình duyệt.</figcaption>
 		</figure>
 		<div class="rows">
-			<div><h3>Its own display server</h3><p>Wayland and X11 programs run without an installed desktop environment, Xorg or VNC.</p></div>
-			<div><h3>Sharp text, light video</h3><p>Moving areas are sent as H.264 video. As soon as they rest, the exact picture follows.</p></div>
-			<div><h3>Sound, microphone and clipboard</h3><p>Programs play through your browser and can use its microphone if you allow it. Text is copied both ways.</p></div>
+			<div><h3>Display server tự viết</h3><p>Ứng dụng Wayland và X11 chạy được mà không cần cài môi trường desktop, Xorg hay VNC.</p></div>
+			<div><h3>Chữ nét, video nhẹ</h3><p>Vùng đang chuyển động được gửi dưới dạng video H.264. Khi nó đứng yên, hình chính xác được gửi lại ngay.</p></div>
+			<div><h3>Âm thanh, micro và clipboard</h3><p>Ứng dụng phát tiếng qua trình duyệt và dùng được micro nếu bạn cho phép. Chữ sao chép được cả hai chiều.</p></div>
 		</div>
 	</div>
 </section>
 
 <section id="apps">
 	<div class="wrap">
-		<h2>Add only the parts you need</h2>
-		<p class="lead">Further functions are installed from the panel as apps. An app you have not installed runs nothing and uses no memory.</p>
+		<h2>Cần gì thì cài thêm nấy</h2>
+		<p class="lead">Các chức năng khác được cài từ panel dưới dạng app. App chưa cài thì không chạy gì và không tốn RAM.</p>
 		<div class="rows">
-			<div><h3>Backup</h3><p>Encrypted, incremental copies to another disk, SFTP or S3. Restore a file, a website or the whole server.</p></div>
-			<div><h3>Web application firewall</h3><p>Coraza with the OWASP Core Rule Set, set for each website to log or to block.</p></div>
-			<div><h3>Fail2ban</h3><p>Bans addresses that keep failing to sign in over SSH, FTP or to the panel.</p></div>
-			<div><h3>Alerts</h3><p>Email when a site goes down, a disk fills up, a certificate is about to expire or a backup fails.</p></div>
-			<div><h3>NAS</h3><p>SMB shares with accounts of their own, plus disk health, mounting and formatting.</p></div>
-			<div><h3>Cloudflare Tunnel</h3><p>Puts your websites on the Internet without a static address or open ports.</p></div>
-			<div><h3>Cloudflare DNS</h3><p>Keeps your DNS records on the server’s current public address.</p></div>
-			<div><h3>Proxy</h3><p>HTTP and SOCKS5 through the server’s address, with accounts, speed limits and quotas.</p></div>
-			<div><h3>FTP and qBittorrent</h3><p>FTP over TLS for website accounts, and downloads into a folder the NAS can share.</p></div>
+			<div><h3>Sao lưu</h3><p>Bản sao mã hoá, chỉ gửi phần thay đổi, lưu sang ổ khác, SFTP hoặc S3. Khôi phục một file, một website hoặc cả server.</p></div>
+			<div><h3>WAF</h3><p>Coraza với bộ luật OWASP Core Rule Set, chọn ghi nhận hay chặn cho từng website.</p></div>
+			<div><h3>Fail2ban</h3><p>Chặn những địa chỉ đăng nhập sai nhiều lần qua SSH, FTP hoặc vào panel.</p></div>
+			<div><h3>Cảnh báo</h3><p>Gửi email khi website sập, ổ sắp đầy, chứng chỉ sắp hết hạn hoặc sao lưu lỗi.</p></div>
+			<div><h3>NAS</h3><p>Chia sẻ thư mục qua SMB với tài khoản riêng, xem sức khoẻ ổ đĩa, gắn và định dạng ổ.</p></div>
+			<div><h3>Cloudflare Tunnel</h3><p>Đưa website ra Internet mà không cần IP tĩnh hay mở cổng.</p></div>
+			<div><h3>Cloudflare DNS</h3><p>Tự cập nhật bản ghi DNS theo IP công khai hiện tại của server.</p></div>
+			<div><h3>Proxy</h3><p>HTTP và SOCKS5 qua địa chỉ của server, có tài khoản, giới hạn tốc độ và dung lượng.</p></div>
+			<div><h3>FTP và qBittorrent</h3><p>FTP qua TLS cho tài khoản của website, và tải torrent về thư mục mà NAS có thể chia sẻ.</p></div>
 		</div>
 	</div>
 </section>
 
 <section class="tint" id="assistant">
 	<div class="wrap">
-		<h2>An AI assistant that asks before it acts</h2>
-		<p class="lead">It answers questions about the server and can carry out tasks. Use Anthropic, any OpenAI-compatible service, or a model on your own machine. The assistant is optional, and the Harness app adds an isolated container for longer tasks.</p>
+		<h2>Trợ lý AI hỏi trước khi làm</h2>
+		<p class="lead">Trợ lý trả lời câu hỏi về server và làm giúp công việc. Dùng Anthropic, dịch vụ tương thích OpenAI bất kỳ, hoặc model chạy trên máy của bạn. Trợ lý là phần tuỳ chọn; app Harness thêm một container cách ly cho những việc dài hơn.</p>
 		<div class="rows">
-			<div><h3>You set the limits</h3><p>Each tool runs directly, asks first or is forbidden. Deleting is forbidden until you change it.</p></div>
-			<div><h3>No shell</h3><p>It works through the panel’s own operations and cannot run commands on the server.</p></div>
-			<div><h3>Masked data</h3><p>Known secrets, addresses, domains and email addresses are replaced before anything is sent to a model.</p></div>
+			<div><h3>Bạn đặt giới hạn</h3><p>Mỗi công cụ được chạy luôn, phải hỏi trước hoặc bị cấm. Việc xoá bị cấm cho tới khi bạn đổi lại.</p></div>
+			<div><h3>Không có shell</h3><p>Trợ lý chỉ dùng các thao tác của chính panel và không chạy được lệnh trên server.</p></div>
+			<div><h3>Che dữ liệu</h3><p>Bí mật đã biết, địa chỉ IP, tên miền và email được thay thế trước khi gửi bất cứ gì cho model.</p></div>
 		</div>
 	</div>
 </section>
 
 <section id="security">
 	<div class="wrap">
-		<h2>The part that faces the network has no root rights</h2>
-		<p class="lead">The web server passes requests to a small local agent. The agent accepts a fixed list of operations, and none of them runs an arbitrary command.</p>
+		<h2>Phần tiếp xúc với mạng không có quyền root</h2>
+		<p class="lead">Web server chuyển yêu cầu cho một agent nhỏ chạy trong máy. Agent chỉ nhận một danh sách thao tác định sẵn, và không thao tác nào chạy lệnh tuỳ ý.</p>
 		<ol class="path">
-			<li><h3>Browser</h3><p>Password, two-factor code and a secret path in the address.</p></li>
-			<li><h3><code>panel-web</code></h3><p>Interface, sign-in and audit log. Runs as an ordinary system user.</p></li>
-			<li class="root"><h3><code>panel-agent</code></h3><p>The only process with root rights. Listens on a local socket and checks who is calling.</p></li>
-			<li><h3>The system</h3><p>Docker, Caddy, nftables, Samba, disks and files.</p></li>
+			<li><h3>Trình duyệt</h3><p>Mật khẩu, mã xác thực hai bước và đường dẫn bí mật trong địa chỉ.</p></li>
+			<li><h3><code>panel-web</code></h3><p>Giao diện, đăng nhập và nhật ký. Chạy bằng một user hệ thống bình thường.</p></li>
+			<li class="root"><h3><code>panel-agent</code></h3><p>Tiến trình duy nhất có quyền root. Nghe trên một socket nội bộ và kiểm tra ai đang gọi.</p></li>
+			<li><h3>Hệ thống</h3><p>Docker, Caddy, nftables, Samba, ổ đĩa và file.</p></li>
 		</ol>
 		<div class="rows">
-			<div><h3>Sign-in</h3><p>Argon2 password hashes, two-factor authentication you can require per user, and limited attempts.</p></div>
-			<div><h3>Hidden by default</h3><p>Without the secret path created during installation, the panel answers every request with 404.</p></div>
-			<div><h3>Audit log</h3><p>Changes are recorded with user, address and time. Members see only their own entries.</p></div>
+			<div><h3>Đăng nhập</h3><p>Mật khẩu băm bằng Argon2, có thể bắt buộc xác thực hai bước với từng người dùng, và giới hạn số lần thử.</p></div>
+			<div><h3>Mặc định được giấu kín</h3><p>Thiếu đường dẫn bí mật tạo ra lúc cài đặt, panel trả lời mọi yêu cầu bằng lỗi 404.</p></div>
+			<div><h3>Nhật ký</h3><p>Mọi thay đổi được ghi lại kèm người dùng, địa chỉ và thời gian. Thành viên chỉ thấy phần của chính mình.</p></div>
 		</div>
 	</div>
 </section>
 
 <section id="install" class="tint">
 	<div class="wrap">
-		<h2>Install MyPanel</h2>
+		<h2>Cài MyPanel</h2>
 		<div class="setup">
 			<ol class="steps">
-				<li><h3>Run the installer as root</h3><p>It checks the download against its SHA-256 checksum and installs Docker if it is missing.</p>
-					<div class="cmd"><code id="c2"><span>curl -fsSL</span> <span>https://github.com/DevLifeWork/</span><wbr><span>mypanel-releases/releases/</span><wbr><span>latest/download/install.sh</span> <span>| bash</span></code><button type="button" data-copy="c2">Copy</button></div></li>
-				<li><h3>Open the address it prints</h3><p>Copy it in full, including the secret path at the end. The <code>admin</code> password is printed next to it.</p></li>
-				<li><h3>Secure your account</h3><p>Change the password and turn on two-factor authentication. For a server on the Internet, give the panel a domain so that it is served over HTTPS.</p></li>
+				<li><h3>Chạy bộ cài bằng root</h3><p>Bộ cài kiểm tra file tải về bằng mã SHA-256 và cài Docker nếu máy chưa có.</p>
+					<div class="cmd"><code id="c2"><span>curl -fsSL</span> <span>https://github.com/DevLifeWork/</span><wbr><span>mypanel-releases/releases/</span><wbr><span>latest/download/install.sh</span> <span>| bash</span></code><button type="button" data-copy="c2" data-label="Sao chép" data-done="Đã chép" data-marked="Đã chọn">Sao chép</button></div></li>
+				<li><h3>Mở địa chỉ được in ra</h3><p>Chép đủ cả địa chỉ, gồm đường dẫn bí mật ở cuối. Mật khẩu của <code>admin</code> được in ngay bên dưới.</p></li>
+				<li><h3>Bảo vệ tài khoản</h3><p>Đổi mật khẩu và bật xác thực hai bước. Với server trên Internet, hãy đặt tên miền cho panel để truy cập qua HTTPS.</p></li>
 			</ol>
 			<aside>
 				<dl>
-					<div><dt>System</dt><dd>Debian 12 or 13, Ubuntu 22.04, 24.04 or 26.04, with systemd. Linux Mint 22 and LMDE 7 work as well</dd></div>
-					<div><dt>Processor</dt><dd>amd64 or arm64</dd></div>
-					<div><dt>Ports</dt><dd>8443 for the panel, 80 and 443 for websites</dd></div>
-					<div><dt>Language</dt><dd>English or Vietnamese, chosen by each user</dd></div>
-					<div><dt>Upgrades</dt><dd>From the panel, or by running the installer again. Settings and data are kept</dd></div>
+					<div><dt>Hệ điều hành</dt><dd>Debian 10 đến 13, Ubuntu 18.04 đến 26.04, AlmaLinux 8 đến 10, Rocky Linux 10, Oracle Linux 9, Fedora, Amazon Linux 2023, openSUSE và Arch, đều cần systemd. <a href="https://github.com/DevLifeWork/mypanel-releases/blob/main/README.md#yêu-cầu">Các bản đã thử</a></dd></div>
+					<div><dt>Bộ xử lý</dt><dd>amd64 hoặc arm64</dd></div>
+					<div><dt>Cổng</dt><dd>8443 cho panel, 80 và 443 cho website</dd></div>
+					<div><dt>Ngôn ngữ</dt><dd>Tiếng Việt hoặc tiếng Anh, mỗi người dùng tự chọn</dd></div>
+					<div><dt>Nâng cấp</dt><dd>Ngay trong panel, hoặc chạy lại bộ cài. Cấu hình và dữ liệu được giữ nguyên</dd></div>
 				</dl>
-				<p>Unattended installation, checksums and troubleshooting are described in the <a href="https://github.com/DevLifeWork/mypanel-releases#readme">documentation on GitHub</a>.</p>
+				<p>Cách cài không cần trả lời câu hỏi, kiểm tra file tải về và xử lý sự cố có trong <a href="https://github.com/DevLifeWork/mypanel-releases/blob/main/README.md">tài liệu trên GitHub</a>.</p>
 			</aside>
 		</div>
 	</div>
@@ -197,8 +203,8 @@
 <footer>
 	<div class="wrap">
 		<a class="mark" href="#top">MyPanel</a>
-		<a href="https://github.com/DevLifeWork/mypanel-releases#readme">Documentation</a>
-		<a href="https://github.com/DevLifeWork/mypanel-releases/releases">Releases</a>
+		<a href="https://github.com/DevLifeWork/mypanel-releases/blob/main/README.md">Tài liệu</a>
+		<a href="https://github.com/DevLifeWork/mypanel-releases/releases">Các bản phát hành</a>
 		<a href="https://github.com/DevLifeWork/mypanel-releases">GitHub</a>
 	</div>
 </footer>
@@ -208,12 +214,12 @@ for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('cl
 	const code = document.getElementById(b.dataset.copy);
 	try {
 		await navigator.clipboard.writeText(code.textContent);
-		b.textContent = 'Copied';
+		b.textContent = b.dataset.done;
 	} catch {
 		getSelection().selectAllChildren(code); // no permission: leave it selected
-		b.textContent = 'Selected';
+		b.textContent = b.dataset.marked;
 	}
-	setTimeout(() => (b.textContent = 'Copy'), 2000);
+	setTimeout(() => (b.textContent = b.dataset.label), 2000);
 });
 </script>
 </body>

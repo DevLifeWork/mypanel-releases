@@ -5,96 +5,117 @@
 <h1 align="center">MyPanel</h1>
 
 <p align="center">
-  A self-hosted control panel for Linux servers, written in Rust.<br>
-  Websites, databases, containers, firewall, backups and a remote desktop, managed from the browser.
+  Panel quản trị server Linux tự cài trên máy của bạn, viết bằng Rust.<br>
+  Quản lý website, database, container, tường lửa, sao lưu và màn hình làm việc từ xa ngay trên trình duyệt.
 </p>
 
 <p align="center">
-  <a href="https://devlifework.github.io/mypanel-releases/">Website</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#security">Security</a> ·
-  <a href="https://github.com/DevLifeWork/mypanel-releases/releases">Releases</a>
+  <b>Tiếng Việt</b> · <a href="README.en.md">English</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/DevLifeWork/mypanel-releases/releases/latest"><img src="https://img.shields.io/github/v/release/DevLifeWork/mypanel-releases?label=release&color=2f6fed" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Debian-12%20%7C%2013-2f6fed" alt="Debian 12 and 13">
-  <img src="https://img.shields.io/badge/Ubuntu-22.04%20%7C%2024.04%20%7C%2026.04-2f6fed" alt="Ubuntu 22.04, 24.04 and 26.04">
-  <img src="https://img.shields.io/badge/arch-amd64%20%7C%20arm64-2f6fed" alt="amd64 and arm64">
+  <a href="https://devlifework.github.io/mypanel-releases/">Trang giới thiệu</a> ·
+  <a href="#cài-đặt">Cài đặt</a> ·
+  <a href="#tính-năng">Tính năng</a> ·
+  <a href="#bảo-mật">Bảo mật</a> ·
+  <a href="https://github.com/DevLifeWork/mypanel-releases/releases">Các bản phát hành</a>
 </p>
 
-![The Websites page of MyPanel](docs/img/websites.webp)
+<p align="center">
+  <a href="https://github.com/DevLifeWork/mypanel-releases/releases/latest"><img src="https://img.shields.io/github/v/release/DevLifeWork/mypanel-releases?label=release&color=2f6fed" alt="Bản mới nhất"></a>
+  <a href="#yêu-cầu"><img src="https://img.shields.io/badge/Linux-Debian%20%7C%20Ubuntu%20%7C%20RHEL%20%7C%20Fedora%20%7C%20openSUSE%20%7C%20Arch-2f6fed" alt="Debian, Ubuntu, RHEL, Fedora, openSUSE và Arch"></a>
+  <img src="https://img.shields.io/badge/arch-amd64%20%7C%20arm64-2f6fed" alt="amd64 và arm64">
+</p>
 
-This repository distributes the prebuilt releases of MyPanel. The source code is maintained in a separate repository.
+![Trang Websites của MyPanel](docs/img/websites-vi.webp)
+
+Repo này chứa các bản MyPanel đã build sẵn. Mã nguồn nằm ở một repo riêng.
 
 > [!NOTE]
-> MyPanel is available in English and Vietnamese. The installer asks which one it should use. The panel follows the language of your browser until you choose one, and keeps that choice for each user.
+> MyPanel có tiếng Việt và tiếng Anh. Bộ cài sẽ hỏi bạn muốn dùng tiếng nào. Panel theo ngôn ngữ của trình duyệt cho tới khi bạn tự chọn, và nhớ lựa chọn đó cho từng người dùng.
 
-## Installation
+## Cài đặt
 
-Run as root on a fresh server:
+Chạy bằng root trên server mới:
 
 ```bash
 curl -fsSL https://github.com/DevLifeWork/mypanel-releases/releases/latest/download/install.sh | bash
 ```
 
-If `curl` is not available, as on a minimal Debian system:
+Nếu máy chưa có `curl`, ví dụ Debian bản tối giản:
 
 ```bash
 wget -qO- https://github.com/DevLifeWork/mypanel-releases/releases/latest/download/install.sh | bash
 ```
 
-The installer downloads the release for your architecture, verifies its SHA-256 checksum, installs Docker and the required system packages if they are missing, and starts two systemd services: `panel-agent` and `panel-web`.
+Bộ cài tải bản dành cho kiến trúc của máy, kiểm tra mã SHA-256, cài Docker và các gói hệ thống còn thiếu, rồi chạy hai service của systemd: `panel-agent` và `panel-web`.
 
-### Requirements
+### Yêu cầu
 
 | | |
 |---|---|
-| Operating system | Debian 12 or 13, Ubuntu 22.04, 24.04 or 26.04. Linux Mint 22 and LMDE 7 work as well |
-| Architecture | amd64 or arm64 |
-| Init system | systemd (containers and WSL without systemd are not supported) |
-| Access | root |
-| Ports | 8443 for the panel; 80 and 443 for websites; 445 only if you share folders over SMB |
+| Hệ điều hành | Mọi bản Linux có systemd 235 trở lên và cài gói bằng `apt`, `dnf`, `zypper` hoặc `pacman`, xem bảng bên dưới |
+| Kiến trúc | amd64 hoặc arm64 |
+| Hệ thống khởi động | systemd (không chạy được trong container thường và WSL không bật systemd) |
+| Quyền | root |
+| Cổng | 8443 cho panel; 80 và 443 cho website; 445 chỉ khi bạn chia sẻ thư mục qua SMB |
 
-Not supported:
+Từng bản dưới đây đã được cài trên máy ảo mới, rồi thử website, database, SFTP, chia sẻ file, FTP, tường lửa, Fail2ban, Desktop, proxy, sao lưu và triển khai từ Git:
 
-- Debian 11, Ubuntu 20.04 and older: MyPanel needs glibc 2.35 or later.
-- Fedora, RHEL, AlmaLinux, Rocky Linux, openSUSE, Arch and Alpine: the installer and several apps rely on `apt`.
-- Kali and Debian testing: Docker has no package repository for them.
+| Họ | Đã thử với |
+|---|---|
+| Debian | 12, 13, unstable. Bản 10 và 11 cần xem ghi chú bên dưới |
+| Ubuntu | 18.04, 20.04, 22.04, 24.04, 26.04 |
+| Dựa trên hai họ trên | Kali. Linux Mint 22 và LMDE 7 mới thử cài, chưa thử hết tính năng |
+| RHEL | AlmaLinux 8, 9 và 10, Rocky Linux 10, Oracle Linux 9 |
+| Fedora | 45 |
+| Amazon Linux | 2023 |
+| openSUSE | Leap 15.6 và 16, Tumbleweed |
+| Arch Linux | bản cập nhật liên tục |
 
-### First sign-in
+SELinux và AppArmor vẫn được bật. Tất cả đều thử trên amd64; bản arm64 được build từ cùng mã nguồn.
 
-When it finishes, the installer prints the address of the panel, the `admin` account and a random password.
+Giới hạn:
 
-1. Open the exact address that was printed. It ends in a secret path, for example `/x2g4djg4hu`; without that path the panel answers every request with 404.
-2. Sign in, change the password and turn on two-factor authentication.
+- Amazon Linux và Arch không có gói Pure-FTPd nên không cài được app FTP. SFTP vẫn dùng bình thường.
+- Debian 10 và 11 đã hết hạn hỗ trợ, một phần gói không còn trên các máy chủ tải thông thường. Nếu có gói không tải được, hãy đổi địa chỉ trong `/etc/apt/sources.list` sang `archive.debian.org`.
+- Trên RHEL và các bản cùng họ, các gói của Podman có thể xung đột với Docker. Khi đó bộ cài sẽ dừng và cho biết cần gỡ gói nào.
+- Nếu firewalld hoặc ufw đang bật, bộ cài mở sẵn cổng của panel và của website trong đó. Cổng của các app khác bạn phải tự mở thêm, trừ khi chuyển hẳn sang tường lửa của MyPanel.
 
-The installer also asks for a domain. If Let's Encrypt can issue a certificate for it, meaning its DNS record points to the server and ports 80 and 443 are reachable, the panel is served at `https://<domain>/<secret-path>`. Otherwise it is served at `http://<server-ip>:8443/<secret-path>`, and you can add a domain later in the settings.
+Không hỗ trợ: hệ thống không có systemd (Alpine, Devuan), hệ thống 32-bit, và các bản có systemd quá cũ như RHEL 7, CentOS 7, Debian 9 và Ubuntu 16.04. Các hệ thống dạng image như Fedora Silverblue chỉ chạy được khi đã có sẵn Docker kèm Compose và các công cụ cần thiết.
+
+### Đăng nhập lần đầu
+
+Cài xong, màn hình hiện địa chỉ của panel, tài khoản `admin` và một mật khẩu ngẫu nhiên.
+
+1. Mở đúng địa chỉ được in ra. Cuối địa chỉ là một đường dẫn bí mật, ví dụ `/x2g4djg4hu`; thiếu nó thì mọi yêu cầu đều nhận về lỗi 404.
+2. Đăng nhập, đổi mật khẩu và bật xác thực hai bước.
+
+Bộ cài cũng hỏi tên miền. Nếu xin được chứng chỉ Let's Encrypt cho tên miền đó, tức là bản ghi DNS đã trỏ về server và cổng 80, 443 vào được từ Internet, panel sẽ chạy ở `https://<tên-miền>/<đường-dẫn-bí-mật>`. Nếu không, panel chạy ở `http://<ip-server>:8443/<đường-dẫn-bí-mật>` và bạn có thể thêm tên miền sau trong phần cài đặt.
 
 > [!IMPORTANT]
-> Over plain HTTP your password crosses the network unencrypted. Use a domain with HTTPS, or an SSH tunnel or VPN, for any server reached over the Internet.
+> Với HTTP, mật khẩu của bạn đi qua mạng mà không được mã hoá. Server nào truy cập qua Internet thì hãy dùng tên miền có HTTPS, hoặc đi qua SSH tunnel hay VPN.
 
-### Unattended installation
+### Cài không cần trả lời câu hỏi
 
-Set these variables to install without questions:
+Đặt các biến sau để bộ cài không hỏi gì:
 
-| Variable | Value |
+| Biến | Giá trị |
 |---|---|
-| `MYPANEL_VERSION` | Release to install, for example `v0.1.37`. Default: the latest |
-| `MYPANEL_LANG` | Language of the installer: `en` or `vi` |
-| `MYPANEL_DOMAIN` | Domain of the panel, or `none` to use the IP address |
-| `MYPANEL_AI` | AI assistant: `anthropic`, `openai` (any OpenAI-compatible API), `claude-cli` or `none` |
-| `MYPANEL_AI_KEY`, `MYPANEL_AI_BASE_URL`, `MYPANEL_AI_MODEL` | Credentials, endpoint and model of the assistant |
+| `MYPANEL_VERSION` | Bản muốn cài, ví dụ `v0.1.38`. Mặc định: bản mới nhất |
+| `MYPANEL_LANG` | Ngôn ngữ của bộ cài: `vi` hoặc `en` |
+| `MYPANEL_DOMAIN` | Tên miền của panel, hoặc `none` để dùng địa chỉ IP |
+| `MYPANEL_AI` | Trợ lý AI: `anthropic`, `openai` (mọi API tương thích OpenAI), `claude-cli` hoặc `none` |
+| `MYPANEL_AI_KEY`, `MYPANEL_AI_BASE_URL`, `MYPANEL_AI_MODEL` | Khoá API, địa chỉ API và model của trợ lý |
 
 ```bash
 curl -fsSL https://github.com/DevLifeWork/mypanel-releases/releases/latest/download/install.sh \
-  | MYPANEL_LANG=en MYPANEL_DOMAIN=panel.example.com MYPANEL_AI=none bash
+  | MYPANEL_LANG=vi MYPANEL_DOMAIN=panel.example.com MYPANEL_AI=none bash
 ```
 
-### Verifying a download
+### Kiểm tra file tải về
 
-Every archive is published with its checksum:
+Mỗi file nén đều có kèm mã kiểm tra:
 
 ```bash
 base=https://github.com/DevLifeWork/mypanel-releases/releases/latest/download
@@ -102,72 +123,72 @@ curl -fLO $base/mypanel-linux-amd64.tar.gz -fLO $base/mypanel-linux-amd64.tar.gz
 sha256sum -c mypanel-linux-amd64.tar.gz.sha256
 ```
 
-## Upgrading
+## Nâng cấp
 
-In the panel, click the version number next to the logo and confirm the update. From a shell, run the installation command again.
+Trong panel, bấm vào số phiên bản cạnh logo rồi xác nhận cập nhật. Hoặc chạy lại lệnh cài đặt trong terminal.
 
-Both replace the binaries and restart the services. Your configuration, websites and data are kept. To see the installed version, run `cat /opt/panel/VERSION`.
+Cả hai cách đều thay file chương trình và khởi động lại service. Cấu hình, website và dữ liệu được giữ nguyên. Xem phiên bản đang cài bằng lệnh `cat /opt/panel/VERSION`.
 
-A Desktop session that is open during an upgrade keeps running the previous version until you end it.
+Phiên Desktop đang mở lúc nâng cấp vẫn chạy bản cũ cho tới khi bạn kết thúc phiên đó.
 
-## Features
+## Tính năng
 
-### Core
+### Có sẵn
 
-- **Websites.** Static, PHP 7.4 to 8.5, Node.js 20 to 24, any Docker image, or your own Compose file. Each site has its own files, logs, traffic statistics, SFTP accounts and HTTPS settings.
-- **HTTPS.** Certificates from Let's Encrypt are issued and renewed by Caddy. You can also use an internal CA or your own certificate.
-- **Deployment from Git.** Public or private repositories, a build command run in a container, deployment on push, and rollback. If a build fails, the site keeps its current code.
-- **Databases.** MySQL, MariaDB, PostgreSQL and MongoDB, several versions side by side, with guided moves between versions of the same engine.
-- **Containers.** Every container, image and volume on the server, with live logs and resource usage.
-- **Ready-made services.** WordPress, Ghost, Nextcloud, Immich, Paperless-ngx, Jellyfin, Vaultwarden, n8n, Uptime Kuma, Umami, Gitea, NocoDB, Open WebUI, Stirling PDF and Adminer, each installed with its database and domain.
-- **Firewall.** nftables rules that revert by themselves after 60 seconds unless you confirm them, so a mistake does not lock you out.
-- **Users.** Administrators, and members who see only the websites assigned to them, with read or manage rights.
-- **AI assistant.** Works with Anthropic, any OpenAI-compatible API or a local model. It has no shell, and you decide for each tool whether it runs, asks first or is forbidden.
+- **Website.** Web tĩnh, PHP 7.4 đến 8.5, Node.js 20 đến 24, image Docker bất kỳ hoặc file Compose của bạn. Mỗi website có file, log, thống kê truy cập, tài khoản SFTP và cài đặt HTTPS riêng.
+- **HTTPS.** Caddy tự xin và gia hạn chứng chỉ Let's Encrypt. Bạn cũng có thể dùng CA nội bộ hoặc chứng chỉ của mình.
+- **Triển khai từ Git.** Repo công khai hoặc riêng tư, lệnh build chạy trong container, tự triển khai khi push, và quay lại bản cũ. Build lỗi thì website vẫn giữ mã đang chạy.
+- **Database.** MySQL, MariaDB, PostgreSQL và MongoDB, chạy song song nhiều phiên bản, có hướng dẫn chuyển giữa các phiên bản của cùng một loại.
+- **Container.** Mọi container, image và volume trên server, kèm log trực tiếp và mức dùng tài nguyên.
+- **Dịch vụ cài sẵn.** WordPress, Ghost, Nextcloud, Immich, Paperless-ngx, Jellyfin, Vaultwarden, n8n, Uptime Kuma, Umami, Gitea, NocoDB, Open WebUI, Stirling PDF và Adminer, mỗi dịch vụ được cài cùng database và tên miền của nó.
+- **Tường lửa.** Luật nftables tự hoàn tác sau 60 giây nếu bạn không xác nhận, nên cấu hình nhầm cũng không bị khoá ngoài.
+- **Người dùng.** Quản trị viên, và thành viên chỉ thấy những website được giao, với quyền xem hoặc quản lý.
+- **Trợ lý AI.** Dùng được với Anthropic, mọi API tương thích OpenAI hoặc model chạy trên máy. Trợ lý không có shell, và bạn quyết định từng công cụ được chạy luôn, phải hỏi trước hay bị cấm.
 
-### Optional apps
+### App cài thêm
 
-Apps are installed from the panel. Nothing runs for an app you have not installed.
+App được cài ngay trong panel. App nào chưa cài thì không chạy gì cả.
 
-| App | Purpose |
+| App | Để làm gì |
 |---|---|
-| Desktop | A Linux desktop in the browser: terminal, files, editor, and graphical programs such as Firefox or VS Code |
-| Backup | Encrypted, incremental backups to another disk, SFTP or S3; restores a file, a website or a whole server |
-| WAF | Coraza with the OWASP Core Rule Set, set per website to log or block |
-| Fail2ban | Bans addresses that repeatedly fail to sign in over SSH, FTP or to the panel |
-| Alerts | Email when a site goes down, a disk fills up, a certificate is about to expire or a backup fails |
-| NAS | SMB shares with their own accounts, disk health, mounting and formatting |
-| FTP | FTP over TLS for website accounts |
-| Cloudflare Tunnel | Publishes websites without a static IP address or open ports |
-| Cloudflare DNS | Keeps DNS records on the server's current public address |
-| Proxy | HTTP and SOCKS5 proxy with accounts, speed limits and quotas |
-| qBittorrent | Downloads to a folder of your choice, which the NAS app can share |
-| Harness | Lets the AI assistant carry out long tasks in an isolated container |
+| Desktop | Màn hình làm việc Linux trên trình duyệt: terminal, file, trình soạn thảo và ứng dụng đồ hoạ như Firefox hay VS Code |
+| Sao lưu | Sao lưu mã hoá, chỉ gửi phần thay đổi, sang ổ khác, SFTP hoặc S3; khôi phục một file, một website hoặc cả server |
+| WAF | Coraza với bộ luật OWASP Core Rule Set, chọn ghi nhận hay chặn cho từng website |
+| Fail2ban | Chặn địa chỉ đăng nhập sai nhiều lần qua SSH, FTP hoặc vào panel |
+| Cảnh báo | Gửi email khi website sập, ổ sắp đầy, chứng chỉ sắp hết hạn hoặc sao lưu lỗi |
+| NAS | Chia sẻ thư mục qua SMB với tài khoản riêng, xem sức khoẻ ổ đĩa, gắn và định dạng ổ |
+| FTP | FTP qua TLS cho tài khoản của website |
+| Cloudflare Tunnel | Đưa website ra Internet mà không cần IP tĩnh hay mở cổng |
+| Cloudflare DNS | Tự cập nhật bản ghi DNS theo IP công khai hiện tại của server |
+| Proxy | Proxy HTTP và SOCKS5 có tài khoản, giới hạn tốc độ và dung lượng |
+| qBittorrent | Tải về thư mục bạn chọn, app NAS có thể chia sẻ thư mục đó |
+| Harness | Cho trợ lý AI làm những việc dài trong một container cách ly |
 
-## Security
+## Bảo mật
 
-- The web server runs as an unprivileged user. Only `panel-agent` runs as root. It listens on a local socket, checks which user is calling, and accepts a fixed set of typed operations. There is no operation that runs an arbitrary command.
-- Passwords are hashed with Argon2. Two-factor authentication (TOTP) can be required for each user.
-- The panel is hidden behind a secret path, limits sign-in attempts, and records changes in an audit log.
-- Known secrets, IP addresses, domains and email addresses are masked before the AI assistant sends anything to a model.
+- Web server chạy bằng user không có đặc quyền. Chỉ `panel-agent` chạy bằng root. Nó nghe trên một socket nội bộ, kiểm tra user nào đang gọi, và chỉ nhận một tập thao tác định sẵn. Không có thao tác nào chạy lệnh tuỳ ý.
+- Mật khẩu được băm bằng Argon2. Có thể bắt buộc xác thực hai bước (TOTP) với từng người dùng.
+- Panel nằm sau một đường dẫn bí mật, giới hạn số lần đăng nhập và ghi mọi thay đổi vào nhật ký.
+- Bí mật đã biết, địa chỉ IP, tên miền và email được che đi trước khi trợ lý AI gửi bất cứ gì cho model.
 
-## Where things are stored
+## Dữ liệu nằm ở đâu
 
-| Path | Content |
+| Đường dẫn | Nội dung |
 |---|---|
-| `/opt/panel` | Program files and `VERSION` |
-| `/etc/panel/config.toml` | Configuration |
-| `/srv/panel` | Websites and databases |
-| `/var/lib/panel`, `/var/lib/panel-agent` | State of the panel |
+| `/opt/panel` | File chương trình và `VERSION` |
+| `/etc/panel/config.toml` | Cấu hình |
+| `/srv/panel` | Website và database |
+| `/var/lib/panel`, `/var/lib/panel-agent` | Trạng thái của panel |
 
-## Troubleshooting
+## Xử lý sự cố
 
 ```bash
-systemctl status panel-agent panel-web     # are both services running?
-journalctl -u panel-web -n 50              # recent messages of the web server
-journalctl -u panel-agent -n 50            # recent messages of the agent
+systemctl status panel-agent panel-web     # hai service có đang chạy không?
+journalctl -u panel-web -n 50              # thông báo gần đây của web server
+journalctl -u panel-agent -n 50            # thông báo gần đây của agent
 ```
 
-If you have forgotten the password or the secret path:
+Nếu quên mật khẩu hoặc đường dẫn bí mật:
 
 ```bash
 panel() { runuser -u mypanel -- env HOME=/var/lib/panel PANEL_CONFIG=/etc/panel/config.toml /opt/panel/bin/panel-web "$@"; }

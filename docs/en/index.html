@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyPanel: a control panel for your own Linux server</title>
+<meta name="description" content="MyPanel manages websites, databases, containers, firewall and backups on a Linux server, and opens a Linux desktop in the browser. Written in Rust, installed with one command.">
+<link rel="canonical" href="https://devlifework.github.io/mypanel-releases/en/">
+<link rel="alternate" hreflang="vi" href="https://devlifework.github.io/mypanel-releases/">
+<link rel="alternate" hreflang="en" href="https://devlifework.github.io/mypanel-releases/en/">
+<link rel="alternate" hreflang="x-default" href="https://devlifework.github.io/mypanel-releases/en/">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1f55e0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MyPanel: a control panel for your own Linux server">
+<meta property="og:description" content="Websites, databases, containers, firewall, backups and a Linux desktop, managed from the browser.">
+<meta property="og:url" content="https://devlifework.github.io/mypanel-releases/en/">
+<meta property="og:image" content="https://devlifework.github.io/mypanel-releases/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+	<div class="wrap">
+		<a class="mark" href="#top" aria-label="MyPanel, top of the page"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="3" y="5" width="26" height="9.5" rx="3"/><rect x="3" y="18.5" width="26" height="9.5" rx="3"/><path d="M8.6 9.75h.01M8.6 23.25h.01"/></g></svg>MyPanel</a>
+		<nav aria-label="Main">
+			<a href="#websites">Websites</a>
+			<a href="#desktop">Desktop</a>
+			<a href="#apps">Apps</a>
+			<a href="#security">Security</a>
+			<a class="keep" href="#install">Install</a>
+			<a class="keep" href="https://github.com/DevLifeWork/mypanel-releases">GitHub</a>
+			<a class="keep lang" href="../" lang="vi" hreflang="vi">Tiếng Việt</a>
+		</nav>
+	</div>
+</header>
+
+<main id="top">
+<section class="hero">
+	<div class="wrap">
+		<div class="top">
+			<h1>A control panel for your own Linux server</h1>
+			<div>
+				<p class="lead">MyPanel manages websites, databases, containers, firewall and backups on a Linux server, and opens a Linux desktop in your browser.</p>
+			</div>
+		</div>
+		<div class="cmd"><code id="c1"><span>curl -fsSL</span> <span>https://github.com/DevLifeWork/</span><wbr><span>mypanel-releases/releases/</span><wbr><span>latest/download/install.sh</span> <span>| bash</span></code><button type="button" data-copy="c1" data-label="Copy" data-done="Copied" data-marked="Selected">Copy</button></div>
+		<p class="hint">Run it as root on Debian, Ubuntu, RHEL and its relatives, Fedora, openSUSE, Amazon Linux or Arch.</p>
+		<figure>
+			<div class="crop"><img class="shot" src="../img/statistics-1x.webp" srcset="../img/statistics-1x.webp 1360w, ../img/statistics.webp 2720w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1360" height="850" alt="Statistics of a website in MyPanel: requests, data sent, server errors and response time over seven days" fetchpriority="high"></div>
+			<figcaption>Traffic of one website over seven days. All pictures show a demo server with sample data.</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="measured" aria-label="Measurements">
+	<div class="wrap">
+		<ul class="facts">
+			<li><b>12 MB</b><span>to download, for amd64 or arm64</span></li>
+			<li><b>35 seconds</b><span>to install, Docker included</span></li>
+			<li><b>24 MB</b><span>of memory for the panel after installation, 72 MB after setting up six websites</span></li>
+			<li><b>2 services</b><span>under systemd, only one of them with root rights</span></li>
+		</ul>
+		<p class="how">Measured with v0.1.32 on a new Debian 13 system with a fast connection. Docker and your websites use memory of their own.</p>
+	</div>
+</section>
+
+<section id="websites">
+	<div class="wrap">
+		<h2>Websites, from a static page to a Compose stack</h2>
+		<p class="lead">Create a site, point its domain at the server, and Caddy obtains the certificate. Each site keeps its files, logs, statistics and access in one place.</p>
+		<figure class="after">
+			<div class="crop"><img class="shot" src="../img/websites-1x.webp" srcset="../img/websites-1x.webp 1360w, ../img/websites.webp 2720w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1360" height="540" loading="lazy" alt="The list of websites with domain, type, traffic of the last 24 hours and state"></div>
+			<figcaption>Every site with its domain, type, traffic of the last 24 hours and state.</figcaption>
+		</figure>
+		<div class="rows">
+			<div><h3>PHP, Node.js, static or any image</h3><p>PHP 7.4 to 8.5 and Node.js 20 to 24, a Docker image of your choice, or your own Compose file.</p></div>
+			<div><h3>HTTPS without extra work</h3><p>Let’s Encrypt certificates are issued and renewed for you. An internal CA or your own certificate works too.</p></div>
+			<div><h3>Deployment from Git</h3><p>Push to deploy, with the build run in a container. A failed build leaves the running site as it was, and you can go back to an earlier version.</p></div>
+			<div><h3>Traffic figures without tracking</h3><p>Requests, errors, data and response times come from the web server’s counters. No visitor addresses are stored.</p></div>
+			<div><h3>Files and SFTP per site</h3><p>Edit files in the browser, or create SFTP accounts that see only the folder of their site.</p></div>
+			<div><h3>Access for your team</h3><p>Members see only the websites you assign to them, to look at or to manage.</p></div>
+		</div>
+	</div>
+</section>
+
+<section class="tint">
+	<div class="wrap">
+		<h2>Fifteen services ready to install</h2>
+		<p class="names">WordPress, Ghost, Nextcloud, Immich, Paperless-ngx, Jellyfin, Vaultwarden, n8n, Uptime Kuma, Umami, Gitea, NocoDB, Open WebUI, Stirling PDF and Adminer.</p>
+		<p class="lead">Choose one and a domain. MyPanel sets up the database it needs, the certificate and the first account. Afterwards it is a normal website in the panel, with logs, statistics and backups like the others.</p>
+	</div>
+</section>
+
+<section id="server">
+	<div class="wrap">
+		<h2>Databases and containers in one view</h2>
+		<p class="lead">MyPanel shows every container on the server, including those it did not create.</p>
+		<figure class="after">
+			<div class="crop"><img class="shot" src="../img/containers-1x.webp" srcset="../img/containers-1x.webp 1360w, ../img/containers.webp 2720w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1360" height="850" loading="lazy" alt="Containers grouped by website and database, with processor and memory use"></div>
+			<figcaption>Containers grouped by website and database, with processor and memory use.</figcaption>
+		</figure>
+		<div class="rows">
+			<div><h3>Four database engines</h3><p>MySQL, MariaDB, PostgreSQL and MongoDB, several versions side by side. Moving a database to another version of its engine is one guided step.</p></div>
+			<div><h3>Live logs</h3><p>Follow, filter, pause and download the output of any container. Log size is limited, so it cannot fill the disk.</p></div>
+			<div><h3>Firewall changes that undo themselves</h3><p>New nftables rules revert after 60 seconds unless you confirm them, and SSH always stays open.</p></div>
+		</div>
+	</div>
+</section>
+
+<section class="night" id="desktop">
+	<div class="wrap">
+		<h2>A Linux desktop in a browser tab</h2>
+		<p class="lead">Open graphical programs on the server, such as VS Code, Firefox or LibreOffice, each in its own window. Close the tab and they keep running.</p>
+		<figure class="after">
+			<div class="crop"><img class="shot" src="../img/desktop-1x.webp" srcset="../img/desktop-1x.webp 1680w, ../img/desktop.webp 3360w" sizes="(max-width: 640px) 180vw, (max-width: 1320px) 90vw, 1200px" width="1680" height="1010" loading="lazy" alt="VS Code, a terminal and a file manager open on the server, shown in the browser"></div>
+			<figcaption>VS Code, a terminal and the file manager on the server, shown in the browser.</figcaption>
+		</figure>
+		<div class="rows">
+			<div><h3>Its own display server</h3><p>Wayland and X11 programs run without an installed desktop environment, Xorg or VNC.</p></div>
+			<div><h3>Sharp text, light video</h3><p>Moving areas are sent as H.264 video. As soon as they rest, the exact picture follows.</p></div>
+			<div><h3>Sound, microphone and clipboard</h3><p>Programs play through your browser and can use its microphone if you allow it. Text is copied both ways.</p></div>
+		</div>
+	</div>
+</section>
+
+<section id="apps">
+	<div class="wrap">
+		<h2>Add only the parts you need</h2>
+		<p class="lead">Further functions are installed from the panel as apps. An app you have not installed runs nothing and uses no memory.</p>
+		<div class="rows">
+			<div><h3>Backup</h3><p>Encrypted, incremental copies to another disk, SFTP or S3. Restore a file, a website or the whole server.</p></div>
+			<div><h3>Web application firewall</h3><p>Coraza with the OWASP Core Rule Set, set for each website to log or to block.</p></div>
+			<div><h3>Fail2ban</h3><p>Bans addresses that keep failing to sign in over SSH, FTP or to the panel.</p></div>
+			<div><h3>Alerts</h3><p>Email when a site goes down, a disk fills up, a certificate is about to expire or a backup fails.</p></div>
+			<div><h3>NAS</h3><p>SMB shares with accounts of their own, plus disk health, mounting and formatting.</p></div>
+			<div><h3>Cloudflare Tunnel</h3><p>Puts your websites on the Internet without a static address or open ports.</p></div>
+			<div><h3>Cloudflare DNS</h3><p>Keeps your DNS records on the server’s current public address.</p></div>
+			<div><h3>Proxy</h3><p>HTTP and SOCKS5 through the server’s address, with accounts, speed limits and quotas.</p></div>
+			<div><h3>FTP and qBittorrent</h3><p>FTP over TLS for website accounts, and downloads into a folder the NAS can share.</p></div>
+		</div>
+	</div>
+</section>
+
+<section class="tint" id="assistant">
+	<div class="wrap">
+		<h2>An AI assistant that asks before it acts</h2>
+		<p class="lead">It answers questions about the server and can carry out tasks. Use Anthropic, any OpenAI-compatible service, or a model on your own machine. The assistant is optional, and the Harness app adds an isolated container for longer tasks.</p>
+		<div class="rows">
+			<div><h3>You set the limits</h3><p>Each tool runs directly, asks first or is forbidden. Deleting is forbidden until you change it.</p></div>
+			<div><h3>No shell</h3><p>It works through the panel’s own operations and cannot run commands on the server.</p></div>
+			<div><h3>Masked data</h3><p>Known secrets, addresses, domains and email addresses are replaced before anything is sent to a model.</p></div>
+		</div>
+	</div>
+</section>
+
+<section id="security">
+	<div class="wrap">
+		<h2>The part that faces the network has no root rights</h2>
+		<p class="lead">The web server passes requests to a small local agent. The agent accepts a fixed list of operations, and none of them runs an arbitrary command.</p>
+		<ol class="path">
+			<li><h3>Browser</h3><p>Password, two-factor code and a secret path in the address.</p></li>
+			<li><h3><code>panel-web</code></h3><p>Interface, sign-in and audit log. Runs as an ordinary system user.</p></li>
+			<li class="root"><h3><code>panel-agent</code></h3><p>The only process with root rights. Listens on a local socket and checks who is calling.</p></li>
+			<li><h3>The system</h3><p>Docker, Caddy, nftables, Samba, disks and files.</p></li>
+		</ol>
+		<div class="rows">
+			<div><h3>Sign-in</h3><p>Argon2 password hashes, two-factor authentication you can require per user, and limited attempts.</p></div>
+			<div><h3>Hidden by default</h3><p>Without the secret path created during installation, the panel answers every request with 404.</p></div>
+			<div><h3>Audit log</h3><p>Changes are recorded with user, address and time. Members see only their own entries.</p></div>
+		</div>
+	</div>
+</section>
+
+<section id="install" class="tint">
+	<div class="wrap">
+		<h2>Install MyPanel</h2>
+		<div class="setup">
+			<ol class="steps">
+				<li><h3>Run the installer as root</h3><p>It checks the download against its SHA-256 checksum and installs Docker if it is missing.</p>
+					<div class="cmd"><code id="c2"><span>curl -fsSL</span> <span>https://github.com/DevLifeWork/</span><wbr><span>mypanel-releases/releases/</span><wbr><span>latest/download/install.sh</span> <span>| bash</span></code><button type="button" data-copy="c2" data-label="Copy" data-done="Copied" data-marked="Selected">Copy</button></div></li>
+				<li><h3>Open the address it prints</h3><p>Copy it in full, including the secret path at the end. The <code>admin</code> password is printed next to it.</p></li>
+				<li><h3>Secure your account</h3><p>Change the password and turn on two-factor authentication. For a server on the Internet, give the panel a domain so that it is served over HTTPS.</p></li>
+			</ol>
+			<aside>
+				<dl>
+					<div><dt>System</dt><dd>Debian 10 to 13, Ubuntu 18.04 to 26.04, AlmaLinux 8 to 10, Rocky Linux 10, Oracle Linux 9, Fedora, Amazon Linux 2023, openSUSE and Arch, all with systemd. <a href="https://github.com/DevLifeWork/mypanel-releases/blob/main/README.en.md#requirements">Tested versions</a></dd></div>
+					<div><dt>Processor</dt><dd>amd64 or arm64</dd></div>
+					<div><dt>Ports</dt><dd>8443 for the panel, 80 and 443 for websites</dd></div>
+					<div><dt>Language</dt><dd>English or Vietnamese, chosen by each user</dd></div>
+					<div><dt>Upgrades</dt><dd>From the panel, or by running the installer again. Settings and data are kept</dd></div>
+				</dl>
+				<p>Unattended installation, checksums and troubleshooting are described in the <a href="https://github.com/DevLifeWork/mypanel-releases/blob/main/README.en.md">documentation on GitHub</a>.</p>
+			</aside>
+		</div>
+	</div>
+</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<a class="mark" href="#top">MyPanel</a>
+		<a href="https://github.com/DevLifeWork/mypanel-releases/blob/main/README.en.md">Documentation</a>
+		<a href="https://github.com/DevLifeWork/mypanel-releases/releases">Releases</a>
+		<a href="https://github.com/DevLifeWork/mypanel-releases">GitHub</a>
+	</div>
+</footer>
+
+<script>
+for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
+	const code = document.getElementById(b.dataset.copy);
+	try {
+		await navigator.clipboard.writeText(code.textContent);
+		b.textContent = b.dataset.done;
+	} catch {
+		getSelection().selectAllChildren(code); // no permission: leave it selected
+		b.textContent = b.dataset.marked;
+	}
+	setTimeout(() => (b.textContent = b.dataset.label), 2000);
+});
+</script>
+</body>
+</html>
