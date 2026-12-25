@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://github.com/DevLifeWork/mypanel-releases/releases/latest"><img src="https://img.shields.io/github/v/release/DevLifeWork/mypanel-releases?label=release&color=2f6fed" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Debian-12%20%7C%2013-2f6fed" alt="Debian 12 and 13">
-  <img src="https://img.shields.io/badge/Ubuntu-22.04%20%7C%2024.04-2f6fed" alt="Ubuntu 22.04 and 24.04">
+  <img src="https://img.shields.io/badge/Ubuntu-22.04%20%7C%2024.04%20%7C%2026.04-2f6fed" alt="Ubuntu 22.04, 24.04 and 26.04">
   <img src="https://img.shields.io/badge/arch-amd64%20%7C%20arm64-2f6fed" alt="amd64 and arm64">
 </p>
 
@@ -29,7 +29,7 @@
 This repository distributes the prebuilt releases of MyPanel. The source code is maintained in a separate repository.
 
 > [!NOTE]
-> The panel's interface and the summary printed by the installer are currently in Vietnamese.
+> MyPanel is available in English and Vietnamese. The installer asks which one it should use. The panel follows the language of your browser until you choose one, and keeps that choice for each user.
 
 ## Installation
 
@@ -51,11 +51,17 @@ The installer downloads the release for your architecture, verifies its SHA-256 
 
 | | |
 |---|---|
-| Operating system | Debian 12 or 13, Ubuntu 22.04 or 24.04 |
+| Operating system | Debian 12 or 13, Ubuntu 22.04, 24.04 or 26.04. Linux Mint 22 and LMDE 7 work as well |
 | Architecture | amd64 or arm64 |
 | Init system | systemd (containers and WSL without systemd are not supported) |
 | Access | root |
 | Ports | 8443 for the panel; 80 and 443 for websites; 445 only if you share folders over SMB |
+
+Not supported:
+
+- Debian 11, Ubuntu 20.04 and older: MyPanel needs glibc 2.35 or later.
+- Fedora, RHEL, AlmaLinux, Rocky Linux, openSUSE, Arch and Alpine: the installer and several apps rely on `apt`.
+- Kali and Debian testing: Docker has no package repository for them.
 
 ### First sign-in
 
@@ -75,14 +81,15 @@ Set these variables to install without questions:
 
 | Variable | Value |
 |---|---|
-| `MYPANEL_VERSION` | Release to install, for example `v0.1.32`. Default: the latest |
+| `MYPANEL_VERSION` | Release to install, for example `v0.1.37`. Default: the latest |
+| `MYPANEL_LANG` | Language of the installer: `en` or `vi` |
 | `MYPANEL_DOMAIN` | Domain of the panel, or `none` to use the IP address |
 | `MYPANEL_AI` | AI assistant: `anthropic`, `openai` (any OpenAI-compatible API), `claude-cli` or `none` |
 | `MYPANEL_AI_KEY`, `MYPANEL_AI_BASE_URL`, `MYPANEL_AI_MODEL` | Credentials, endpoint and model of the assistant |
 
 ```bash
 curl -fsSL https://github.com/DevLifeWork/mypanel-releases/releases/latest/download/install.sh \
-  | MYPANEL_DOMAIN=panel.example.com MYPANEL_AI=none bash
+  | MYPANEL_LANG=en MYPANEL_DOMAIN=panel.example.com MYPANEL_AI=none bash
 ```
 
 ### Verifying a download
