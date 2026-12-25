@@ -77,7 +77,6 @@ SELinux và AppArmor vẫn được bật. Tất cả đều thử trên amd64; 
 
 Giới hạn:
 
-- Amazon Linux và Arch không có gói Pure-FTPd nên không cài được app FTP. SFTP vẫn dùng bình thường.
 - Debian 10 và 11 đã hết hạn hỗ trợ, một phần gói không còn trên các máy chủ tải thông thường. Nếu có gói không tải được, hãy đổi địa chỉ trong `/etc/apt/sources.list` sang `archive.debian.org`.
 - Trên RHEL và các bản cùng họ, các gói của Podman có thể xung đột với Docker. Khi đó bộ cài sẽ dừng và cho biết cần gỡ gói nào.
 - Nếu firewalld hoặc ufw đang bật, bộ cài mở sẵn cổng của panel và của website trong đó. Cổng của các app khác bạn phải tự mở thêm, trừ khi chuyển hẳn sang tường lửa của MyPanel.
@@ -102,7 +101,7 @@ Bộ cài cũng hỏi tên miền. Nếu xin được chứng chỉ Let's Encryp
 
 | Biến | Giá trị |
 |---|---|
-| `MYPANEL_VERSION` | Bản muốn cài, ví dụ `v0.1.38`. Mặc định: bản mới nhất |
+| `MYPANEL_VERSION` | Bản muốn cài, ví dụ `v0.1.39`. Mặc định: bản mới nhất |
 | `MYPANEL_LANG` | Ngôn ngữ của bộ cài: `vi` hoặc `en` |
 | `MYPANEL_DOMAIN` | Tên miền của panel, hoặc `none` để dùng địa chỉ IP |
 | `MYPANEL_AI` | Trợ lý AI: `anthropic`, `openai` (mọi API tương thích OpenAI), `claude-cli` hoặc `none` |
@@ -157,7 +156,7 @@ App được cài ngay trong panel. App nào chưa cài thì không chạy gì c
 | Fail2ban | Chặn địa chỉ đăng nhập sai nhiều lần qua SSH, FTP hoặc vào panel |
 | Cảnh báo | Gửi email khi website sập, ổ sắp đầy, chứng chỉ sắp hết hạn hoặc sao lưu lỗi |
 | NAS | Chia sẻ thư mục qua SMB với tài khoản riêng, xem sức khoẻ ổ đĩa, gắn và định dạng ổ |
-| FTP | FTP qua TLS cho tài khoản của website |
+| FTP | FTP qua TLS cho tài khoản của website, không cài thêm gói nào; xem ai đang kết nối, giới hạn tốc độ, nhật ký theo website |
 | Cloudflare Tunnel | Đưa website ra Internet mà không cần IP tĩnh hay mở cổng |
 | Cloudflare DNS | Tự cập nhật bản ghi DNS theo IP công khai hiện tại của server |
 | Proxy | Proxy HTTP và SOCKS5 có tài khoản, giới hạn tốc độ và dung lượng |

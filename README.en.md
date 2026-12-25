@@ -77,7 +77,6 @@ SELinux and AppArmor stay on. All of this was tested on amd64; the arm64 build c
 
 Limits:
 
-- Amazon Linux and Arch have no Pure-FTPd package, so the FTP app cannot be installed there. SFTP works.
 - Debian 10 and 11 are past their end of life and parts of them have left the usual mirrors. If a package cannot be downloaded, point `/etc/apt/sources.list` to `archive.debian.org`.
 - On RHEL and its relatives, Podman packages can conflict with Docker. If they do, the installer stops and names the packages to remove.
 - When firewalld or ufw is active, the installer opens the ports of the panel and of websites in it. Ports for other apps have to be opened there too, unless you switch to the firewall of MyPanel.
@@ -102,7 +101,7 @@ Set these variables to install without questions:
 
 | Variable | Value |
 |---|---|
-| `MYPANEL_VERSION` | Release to install, for example `v0.1.38`. Default: the latest |
+| `MYPANEL_VERSION` | Release to install, for example `v0.1.39`. Default: the latest |
 | `MYPANEL_LANG` | Language of the installer: `en` or `vi` |
 | `MYPANEL_DOMAIN` | Domain of the panel, or `none` to use the IP address |
 | `MYPANEL_AI` | AI assistant: `anthropic`, `openai` (any OpenAI-compatible API), `claude-cli` or `none` |
@@ -157,7 +156,7 @@ Apps are installed from the panel. Nothing runs for an app you have not installe
 | Fail2ban | Bans addresses that repeatedly fail to sign in over SSH, FTP or to the panel |
 | Alerts | Email when a site goes down, a disk fills up, a certificate is about to expire or a backup fails |
 | NAS | SMB shares with their own accounts, disk health, mounting and formatting |
-| FTP | FTP over TLS for website accounts |
+| FTP | FTP over TLS for website accounts, with no extra package; shows who is connected, speed limits, a log per website |
 | Cloudflare Tunnel | Publishes websites without a static IP address or open ports |
 | Cloudflare DNS | Keeps DNS records on the server's current public address |
 | Proxy | HTTP and SOCKS5 proxy with accounts, speed limits and quotas |
